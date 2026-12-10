@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean index zero is the first paper term. Equal adjacent entries are allowed, while zero entries and total mass exactly one are excluded.",
+      "clause": "admissible-profile",
+      "conclusion": "The existential witness has all the stated profile properties together. The infinite real sum is evaluated under the explicit summability guarantee.",
+      "definitions": "The paper uses positive indices. Lean entry a i stands for paper entry a_(i+1), and Antitone expresses weak decrease on the whole index set.",
+      "dependencies": "Positivity and admissibility come from p. 1 and footnote 1. If sorting is needed, the eventual decreasing envelope survives sorting because at most j−1 entries can exceed the envelope at index j, and the colours can be permuted with the entries.",
+      "hypotheses": "Paper class A specifies positive entries, non-increase and total mass strictly greater than one. The decay tail justifies the additional Summable conjunct.",
+      "nonvacuity": "For n ≥ 2 a total colouring uses finitely many colours. Their capacities must sum to at least one, and the positive unused tail makes the full sum strictly greater than one.",
+      "quantifiers": "There is one real-valued sequence. Positivity is universal over its entries and the sequence is chosen before every graph-order threshold.",
+      "scope_and_credit": "The existential profile belongs to the question after Proposition 1.5. The paper’s Question 1.1 asks for a classification of profiles and has a separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes j = I. Enlarging the cutoff to at least two preserves an eventual assertion, and places no such bound on the finite initial segment.",
+      "clause": "eventual-decay",
+      "conclusion": "The inequality is an eventual upper bound on the whole term, which is the direction of the paper’s superexponential decay condition.",
+      "definitions": "For positive entries and paper index j ≥ 2, writing a_j = j^(−Ω(j)) means that −log(a_j)/log(j) is eventually at least δj for some δ > 0. This is equivalent to the displayed upper bound.",
+      "dependencies": "The decay interpretation uses positivity, the shift to positive indices and the definition of an eventual Ω lower bound on the exponent. It uses no Ramsey-number estimate.",
+      "hypotheses": "The cutoff enforces I ≥ 2 and the Lean comparison uses I ≤ i + 1. The positive natural base i + 1 is cast to a real and the real exponent is −δ(i + 1).",
+      "nonvacuity": "For j ≥ max(I, 2), j^(−δj) ≤ 2^(−δj) with ratio 2^(−δ) < 1, so the positive series converges by geometric comparison.",
+      "quantifiers": "A single real δ and a single natural threshold I are chosen with the profile. The bound then applies to every tail index and does not depend on graph order.",
+      "scope_and_credit": "The exponent scale is the one asked about on p. 3 after Proposition 1.5. Proposition 1.5 gives Cβ^j, including exponential decay for 0 < β < 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using max N₀ 2 removes orders with zero total edges. Restricting to orders at least two preserves unboundedness by increasing the threshold.",
+      "clause": "unbounded-orders",
+      "conclusion": "The witness orders are unbounded in the naturals. The paper’s negated eventual quantifier allows gaps between such witness orders.",
+      "definitions": "The paper’s forcing relation means that from some order onward every bounded colouring contains the specified clique. Negating it puts a universal threshold before an existential order.",
+      "dependencies": "The order pattern follows by negating the p. 1 eventual forcing definition at k = 3, with an arbitrary natural threshold increased to two if necessary.",
+      "hypotheses": "The decay witness and all profile properties have already been set when the size threshold is chosen. An order may be chosen separately for each threshold.",
+      "nonvacuity": "The following existential colouring supplies an actual witness at each chosen order, so empty families of bounded colourings cannot satisfy this clause.",
+      "quantifiers": "Every natural threshold N₀ has some natural witness n at least as large. The same profile is fixed outside both order quantifiers.",
+      "scope_and_credit": "This encodes the occurrence of countercolourings at arbitrarily large sizes for one profile, as requested on p. 3. It imposes no recurrence or density requirement on the set of sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A complete graph on n vertices has no loops. Labels absent from a given colouring have empty colour classes, as allowed by the paper’s use of a countable palette.",
+      "clause": "total-edge-colouring",
+      "conclusion": "The labelling assigns colours to unordered complete-graph edges. Its label graphs are the colour classes used in the two remaining conjuncts.",
+      "definitions": "The graph has vertex type Fin n and top edge domain. The natural Lean label i corresponds to the positive paper colour i + 1.",
+      "dependencies": "The colour shift from ℕ to positive integers is a bijection and preserves the edge partition, the profile assignment and all class sizes.",
+      "hypotheses": "The same graph order from the preceding existential is used in the edge labelling, and all density bounds use the fixed profile selected outside the order quantifier.",
+      "nonvacuity": "The finite graph has actual edges once n ≥ 2. A total labelling covers all of them and therefore cannot satisfy the target by leaving edges uncoloured.",
+      "quantifiers": "The colouring is existential after the chosen order n. Each edge of that complete graph receives exactly one label.",
+      "scope_and_credit": "The total-colouring type is the translation of the map on p. 1. TrureTuring uses exactly the same labelling type in its fixed claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 there is no triangle, but arbitrarily large orders still have to meet the clause. Empty label graphs also satisfy clique-freeness.",
+      "clause": "triangle-avoidance",
+      "conclusion": "The absence of a three-clique in every label graph gives exactly the no-monochromatic-triangle conclusion of an a-bounded countercolouring.",
+      "definitions": "A three-clique in a label graph is exactly a triangle whose three edges have that label. A monochromatic K₃ is this object in the paper.",
+      "dependencies": "The correspondence uses the representation of a colour class as a simple graph and the equality of triangles with complete simple graphs on three vertices.",
+      "hypotheses": "The clause uses the same total labelling as the edge caps and applies to its individual label graphs, with no restriction to a preselected list of colours.",
+      "nonvacuity": "Graphs of orders at least three can contain triangles. The unbounded order witnesses require triangle-freeness for each relevant colour class even at those orders.",
+      "quantifiers": "All colour labels of the chosen colouring are quantified. Each colour class separately must exclude cliques on three vertices.",
+      "scope_and_credit": "The paper asks for a profile with a ↛ K₃. The Lean definition fixes the existence assertion positively, so an affirmative answer uses wishpool_solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused labels have count zero and satisfy the inequality. The real-valued weak bound is equivalent to the corresponding floor bound on integral edge counts.",
+      "clause": "per-colour-edge-cap",
+      "conclusion": "The weak inequality caps each edge count at its profile value times the total edge count, exactly the paper’s count form of boundedness.",
+      "definitions": "The label graph’s edgeSet.ncard counts undirected edges. The total undirected edge count of K_n is n.choose 2, and both counts are interpreted in ℝ for the inequality.",
+      "dependencies": "The equivalence uses the simple complete graph edge count and the finiteness of each colour class. The edge caps apply alongside the triangle condition.",
+      "hypotheses": "The bound pairs colour i + 1 with its paper profile entry, represented by a i in Lean. The common graph order obeys n ≥ 2.",
+      "nonvacuity": "The factor n.choose 2 is positive for each witness order, so division recovers the density condition in the abstract and leaves the inequality direction unchanged.",
+      "quantifiers": "The edge cap is universal over the same natural label set as clique-freeness. All caps apply to one colouring of the selected graph.",
+      "scope_and_credit": "This is the a-boundedness definition on p. 1 used by the p. 3 existence question. The later Lean result proves all of these caps for the same witnesses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a79efdf74b408c47e089e942105b5d47a70cfa96aeff0e4f062e9e2807cb28a0",
+  "repository": "lean4human/L4H-20261210-083059-CCF2-DecayRamseySuperexponentialTriangleAvoidance",
+  "reviewer_operation": "site-review-gzG8KMOnFYk4Zqq6y-gf0mEQ239uizDoTXO6FA9KyM4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the single admissible profile, the uniform eventual power bound, the unbounded order quantifier, the total edge-colouring map, triangle exclusion and every per-colour edge cap. The p. 1 definitions and p. 3 question support these clauses. A geometric comparison gives summability, and shifting indices or restricting orders to at least two preserves equivalence. The same profile serves every witness order as stated in the frozen assumptions. Question 1.1 and the exponential result of Proposition 1.5 have their own scopes.",
+  "source_digest": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f",
+  "target_id": "proposition"
+}

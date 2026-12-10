@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "non-increasing sequence $a=(a_i)_{i\\ge 1}$ of positive real numbers with $\\sum_{i\\ge 1} a_i>1$",
+      "id": "admissible-profile",
+      "lean_fragment": "∃ a : ℕ → ℝ,\n    (∀ i, 0 < a i) ∧ Antitone a ∧ Summable a ∧ 1 < (∑' i, a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and constants $\\delta>0$ and $I\\in\\mathbb{N}$ with $I\\ge 2$ such that\n$$\na_i\\le i^{-\\delta i}\\qquad\\text{for every integer }i\\ge I,\n$$",
+      "id": "eventual-decay",
+      "lean_fragment": "∃ δ : ℝ, 0 < δ ∧ ∃ I : ℕ, 2 ≤ I ∧\n      ∀ i : ℕ, I ≤ i + 1 → a i ≤ ((i + 1 : ℕ) : ℝ) ^ (-δ * ((i + 1 : ℕ) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $N_0\\in\\mathbb{N}$ there is an $n\\ge\\max\\{N_0,2\\}$",
+      "id": "unbounded-orders",
+      "lean_fragment": "∀ N₀ : ℕ, ∃ n : ℕ, max N₀ 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge colouring $c\\colon E(K_n)\\to\\mathbb{Z}_{>0}$",
+      "id": "total-edge-colouring",
+      "lean_fragment": "∃ c : TopEdgeLabeling (Fin n) ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with no monochromatic triangle?",
+      "id": "triangle-avoidance",
+      "lean_fragment": "(∀ i, (c.labelGraph i).CliqueFree 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if for every positive integer $i$ the number of edges of colour $i$ is at most $a_i\\binom{n}{2}$.",
+      "id": "per-colour-edge-cap",
+      "lean_fragment": "∀ i, ((c.labelGraph i).edgeSet.ncard : ℝ) ≤ a i * (n.choose 2 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-011e891a350151274e4e6cca1ec4865c2730f495",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence of one admissible profile, a uniform eventual superexponential bound and a bounded triangle-free witness colouring above every order threshold.",
+      "credit": "Francesco Di Braccio, Simon Griffiths, Pedram Noohi and Leo Versteegen posed the question in arXiv:2610.20577v1. The later affirmative formal answer is TrureTuring’s DecayRamsey.result at the recorded revision.",
+      "motivation": "The paper establishes exponential examples and asks whether one profile with faster decay can still admit triangle-free bounded colourings of unbounded complete-graph orders.",
+      "statement": "Does there exist a non-increasing sequence $a=(a_i)_{i\\ge 1}$ of positive real numbers with $\\sum_{i\\ge 1} a_i>1$ and constants $\\delta>0$ and $I\\in\\mathbb{N}$ with $I\\ge 2$ such that\n$$\na_i\\le i^{-\\delta i}\\qquad\\text{for every integer }i\\ge I,\n$$\nand for every $N_0\\in\\mathbb{N}$ there is an $n\\ge\\max\\{N_0,2\\}$ for which $K_n$ has an $a$-bounded edge colouring with no monochromatic triangle?\n\nAn edge colouring $c\\colon E(K_n)\\to\\mathbb{Z}_{>0}$ is $a$-bounded if for every positive integer $i$ the number of edges of colour $i$ is at most $a_i\\binom{n}{2}$.",
+      "title": "Superexponential decay and avoidance of monochromatic triangles in the Decay-Ramsey problem"
+    },
+    "zh": {
+      "contribution": "冻结命题明确固定同一个正值非递增数列、统一的最终超指数衰减上界，以及对每个图阶下限均存在的有界边染色见证。",
+      "credit": "Francesco Di Braccio、Simon Griffiths、Pedram Noohi 与 Leo Versteegen 在 arXiv:2610.20577v1 提出这一问题。肯定的形式化解答见 TrureTuring 固定版本中的 DecayRamsey.result。",
+      "motivation": "原文给出了指数衰减的例子，并追问单个超指数衰减数列能否仍允许在任意大阶完全图上作出不含单色三角形的有界染色。",
+      "statement": "是否存在一个由正实数组成的非递增数列 $a=(a_i)_{i\\ge 1}$，满足 $\\sum_{i\\ge 1} a_i>1$，以及常数 $\\delta>0$ 和整数 $I\\ge 2$，使得\n$$\na_i\\le i^{-\\delta i}\\qquad\\text{对每个整数 }i\\ge I,\n$$\n并且对每个 $N_0\\in\\mathbb{N}$，都存在一个 $n\\ge\\max\\{N_0,2\\}$，使完全图 $K_n$ 有一种不含单色三角形的 $a$-有界边染色？\n\n若边染色 $c\\colon E(K_n)\\to\\mathbb{Z}_{>0}$ 对每个正整数 $i$ 都至多给 $a_i\\binom{n}{2}$ 条边染上颜色 $i$，则称该染色为 $a$-有界。",
+      "title": "Decay-Ramsey 问题中的超指数衰减与单色三角形规避"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083059-CCF2-DecayRamseySuperexponentialTriangleAvoidance",
+  "review_scope": {
+    "boundary_cases": "The eventual inequality includes its cutoff, which may be moved to at least two. Graph orders are at least two, keeping the density denominator positive. Unused colours have zero edge count.",
+    "correspondence": {
+      "conclusion": "There exists a single such profile for which every natural lower bound admits some complete graph of at least that order with a total bounded colouring and no monochromatic triangle.",
+      "correspondence": "Negating eventual forcing gives arbitrarily large countercolourings. The bound i^(−δi) captures the stated Ω exponent, and label-graph edge counts and three-clique exclusion express the two colouring conditions.",
+      "definitions": "Use the paper’s a-bounded total edge colouring, class A, and eventual forcing relation at k = 3. Lean uses top edge labellings and a one-place shift between natural labels and positive paper indices.",
+      "hypotheses": "The profile has strictly positive real terms, is non-increasing and has total mass strictly greater than one. Its uniform eventual bound implies summability, recorded explicitly in Lean.",
+      "reviewer": "site-review-gzG8KMOnFYk4Zqq6y-gf0mEQ239uizDoTXO6FA9KyM4",
+      "scope": "This is the unnumbered superexponential existence question after Proposition 1.5. Question 1.1 has a separate classification scope. TrureTuring’s affirmative proof is credited separately.",
+      "source_statement": "Section 1, p. 3, immediately after Proposition 1.5 asks whether a profile with a_i = i^(−Ω(i)) can satisfy a ↛ K₃. The definitions and admissible class are on pp. 1–2."
+    },
+    "dependencies": "The frozen definition imports Mathlib for real series and powers, complete-graph edge labellings, finite edge counts and clique-freeness. The separately cited proof uses the fixed TrureTuring theorem.",
+    "domains": "Profile entries and δ are real. Lean indices and labels are natural, with i corresponding to paper index and colour i + 1. Each graph has finite vertex type Fin n and all unordered nonloop edges.",
+    "nonvacuity": "Each order threshold has an actual total bounded colouring. Since a finite complete graph uses finitely many colours, their capacities must sum to at least one. Strict positivity of unused entries gives full mass greater than one.",
+    "preparer": "site-publication-011e891a350151274e4e6cca1ec4865c2730f495",
+    "reviewer": "site-review-gzG8KMOnFYk4Zqq6y-gf0mEQ239uizDoTXO6FA9KyM4",
+    "source_sha256": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f",
+    "target_digest": "66b001f4d90069c09a8ff87da28c0c4b332b5e2c6b69ce6313644f085805ad2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Di Braccio",
+      "Simon Griffiths",
+      "Pedram Noohi",
+      "Leo Versteegen"
+    ],
+    "locator": "§1, printed p. 3 (PDF p. 3), the unnumbered question in the paragraph immediately after Proposition 1.5, beginning “It is also natural to ask”.",
+    "path": "README.md",
+    "prior_credit": "Di Braccio, Griffiths, Noohi and Versteegen posed the superexponential existence question after Proposition 1.5, which gives examples with exponential decay. The TrureTuring formalization answers the superexponential question affirmatively in DecayRamsey.result at the cited revision.",
+    "revision": "011e891a350151274e4e6cca1ec4865c2730f495",
+    "sha256": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f"
+  },
+  "source_digest": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f",
+  "sources": {
+    "README.md": {
+      "sha256": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped BigOperators\n\n/-- Lean index i represents paper index and colour i + 1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℝ,\n    (∀ i, 0 < a i) ∧ Antitone a ∧ Summable a ∧ 1 < (∑' i, a i) ∧\n    (∃ δ : ℝ, 0 < δ ∧ ∃ I : ℕ, 2 ≤ I ∧\n      ∀ i : ℕ, I ≤ i + 1 → a i ≤ ((i + 1 : ℕ) : ℝ) ^ (-δ * ((i + 1 : ℕ) : ℝ))) ∧\n    ∀ N₀ : ℕ, ∃ n : ℕ, max N₀ 2 ≤ n ∧\n      ∃ c : TopEdgeLabeling (Fin n) ℕ,\n        (∀ i, (c.labelGraph i).CliqueFree 3) ∧\n        ∀ i, ((c.labelGraph i).edgeSet.ncard : ℝ) ≤ a i * (n.choose 2 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "66b001f4d90069c09a8ff87da28c0c4b332b5e2c6b69ce6313644f085805ad2c"
+  },
+  "target_id": "proposition"
+}

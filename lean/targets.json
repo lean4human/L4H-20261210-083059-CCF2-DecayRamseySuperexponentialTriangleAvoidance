@@ -24,6 +24,30 @@
           "value": "本题考察一个超指数衰减的颜色密度上界能否让任意大阶的完全图避免出现单色三角形。"
         }
       },
+      "review": {
+        "boundary_cases": "The eventual inequality includes its cutoff, which may be moved to at least two. Graph orders are at least two, keeping the density denominator positive. Unused colours have zero edge count.",
+        "correspondence": {
+          "conclusion": "There exists a single such profile for which every natural lower bound admits some complete graph of at least that order with a total bounded colouring and no monochromatic triangle.",
+          "correspondence": "Negating eventual forcing gives arbitrarily large countercolourings. The bound i^(−δi) captures the stated Ω exponent, and label-graph edge counts and three-clique exclusion express the two colouring conditions.",
+          "definitions": "Use the paper’s a-bounded total edge colouring, class A, and eventual forcing relation at k = 3. Lean uses top edge labellings and a one-place shift between natural labels and positive paper indices.",
+          "hypotheses": "The profile has strictly positive real terms, is non-increasing and has total mass strictly greater than one. Its uniform eventual bound implies summability, recorded explicitly in Lean.",
+          "reviewer": "site-review-gzG8KMOnFYk4Zqq6y-gf0mEQ239uizDoTXO6FA9KyM4",
+          "scope": "This is the unnumbered superexponential existence question after Proposition 1.5. Question 1.1 has a separate classification scope. TrureTuring’s affirmative proof is credited separately.",
+          "source_statement": "Section 1, p. 3, immediately after Proposition 1.5 asks whether a profile with a_i = i^(−Ω(i)) can satisfy a ↛ K₃. The definitions and admissible class are on pp. 1–2."
+        },
+        "dependencies": "The frozen definition imports Mathlib for real series and powers, complete-graph edge labellings, finite edge counts and clique-freeness. The separately cited proof uses the fixed TrureTuring theorem.",
+        "domains": "Profile entries and δ are real. Lean indices and labels are natural, with i corresponding to paper index and colour i + 1. Each graph has finite vertex type Fin n and all unordered nonloop edges.",
+        "evidence": {
+          "audit_sha256": "200122eff88ae6c20018155078107f0d333ac2524c51d6f25eabdd0c5da9a655",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a79efdf74b408c47e089e942105b5d47a70cfa96aeff0e4f062e9e2807cb28a0"
+        },
+        "nonvacuity": "Each order threshold has an actual total bounded colouring. Since a finite complete graph uses finitely many colours, their capacities must sum to at least one. Strict positivity of unused entries gives full mass greater than one.",
+        "preparer": "site-publication-011e891a350151274e4e6cca1ec4865c2730f495",
+        "reviewer": "site-review-gzG8KMOnFYk4Zqq6y-gf0mEQ239uizDoTXO6FA9KyM4",
+        "source_sha256": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f",
+        "target_digest": "66b001f4d90069c09a8ff87da28c0c4b332b5e2c6b69ce6313644f085805ad2c"
+      },
       "source": {
         "authors": [
           "Francesco Di Braccio",
@@ -37,7 +61,7 @@
         "revision": "011e891a350151274e4e6cca1ec4865c2730f495",
         "sha256": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "66b001f4d90069c09a8ff87da28c0c4b332b5e2c6b69ce6313644f085805ad2c"
     }
   }

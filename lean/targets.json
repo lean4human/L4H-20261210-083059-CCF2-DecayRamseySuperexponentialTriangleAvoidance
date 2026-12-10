@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083059-CCF2-DecayRamseySuperexponentialTriangleAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a non-increasing sequence $a=(a_i)_{i\\ge 1}$ of positive real numbers with $\\sum_{i\\ge 1} a_i>1$ and constants $\\delta>0$ and $I\\in\\mathbb{N}$ with $I\\ge 2$ such that\n$$\na_i\\le i^{-\\delta i}\\qquad\\text{for every integer }i\\ge I,\n$$\nand for every $N_0\\in\\mathbb{N}$ there is an $n\\ge\\max\\{N_0,2\\}$ for which $K_n$ has an $a$-bounded edge colouring with no monochromatic triangle?\n\nAn edge colouring $c\\colon E(K_n)\\to\\mathbb{Z}_{>0}$ is $a$-bounded if for every positive integer $i$ the number of edges of colour $i$ is at most $a_i\\binom{n}{2}$.",
+          "title": "Superexponential decay and avoidance of monochromatic triangles in the Decay-Ramsey problem",
+          "value": "The question tests whether a single superexponentially decaying bound on colour densities can permit avoidance of monochromatic triangles at arbitrarily large orders."
+        },
+        "zh": {
+          "statement": "是否存在一个由正实数组成的非递增数列 $a=(a_i)_{i\\ge 1}$，满足 $\\sum_{i\\ge 1} a_i>1$，以及常数 $\\delta>0$ 和整数 $I\\ge 2$，使得\n$$\na_i\\le i^{-\\delta i}\\qquad\\text{对每个整数 }i\\ge I,\n$$\n并且对每个 $N_0\\in\\mathbb{N}$，都存在一个 $n\\ge\\max\\{N_0,2\\}$，使完全图 $K_n$ 有一种不含单色三角形的 $a$-有界边染色？\n\n若边染色 $c\\colon E(K_n)\\to\\mathbb{Z}_{>0}$ 对每个正整数 $i$ 都至多给 $a_i\\binom{n}{2}$ 条边染上颜色 $i$，则称该染色为 $a$-有界。",
+          "title": "Decay-Ramsey 问题中的超指数衰减与单色三角形规避",
+          "value": "本题考察一个超指数衰减的颜色密度上界能否让任意大阶的完全图避免出现单色三角形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesco Di Braccio",
+          "Simon Griffiths",
+          "Pedram Noohi",
+          "Leo Versteegen"
+        ],
+        "locator": "§1, printed p. 3 (PDF p. 3), the unnumbered question in the paragraph immediately after Proposition 1.5, beginning “It is also natural to ask”.",
+        "path": "README.md",
+        "prior_credit": "Di Braccio, Griffiths, Noohi and Versteegen posed the superexponential existence question after Proposition 1.5, which gives examples with exponential decay. The TrureTuring formalization answers the superexponential question affirmatively in DecayRamsey.result at the cited revision.",
+        "revision": "011e891a350151274e4e6cca1ec4865c2730f495",
+        "sha256": "57ac0a29a9fdafd5664f031982e2f5f2b901a3517491c845297993634666957f"
+      },
+      "state": "preparing",
+      "target_digest": "66b001f4d90069c09a8ff87da28c0c4b332b5e2c6b69ce6313644f085805ad2c"
+    }
+  }
 }
